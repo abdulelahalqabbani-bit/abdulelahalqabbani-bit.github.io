@@ -17,6 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:450 18px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"ss01" 0}
+main{overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .mono,.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-feature-settings:"tnum" 1}
@@ -338,7 +339,7 @@ table.t td small{display:block;font-size:13.5px;font-weight:500;color:var(--ink-
 .dv-val.above{top:3px;transform:none}
 .dv-val.above.ra{transform:translateX(-100%)}
 .dv-zero span.ra{left:auto;right:8px}
-.dv-zero span.wrap{white-space:normal;width:9.5em}
+.dv-zero span.dvw{white-space:normal;width:9.5em}
 .dv-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:500 13.5px Manrope,sans-serif;color:var(--ink-2)}
 .dark .dv-legend{color:var(--on-dark-2)}
 .dv-legend i{display:inline-block;width:22px;height:10px;margin-right:8px;vertical-align:0;background:var(--cobalt)}

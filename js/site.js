@@ -79,7 +79,28 @@
     }
     var cur = null;
 
+    // the datum label: to the right of the zero line if it fits, else to the left, else the short text; placed as soon as
+    // the chart is built, so it never sticks out of the page before the chart is reached
+    function placeZero() {
+      var W0 = rowsEl.clientWidth, x0 = zero.offsetLeft;
+      if (!W0) return;
+      zl.style.width = '';
+      var tries = [[cfg.zero, ''], [cfg.zero, 'ra'], [cfg.zs || cfg.zero, ''], [cfg.zs || cfg.zero, 'ra']];
+      for (var k = 0; k < tries.length; k++) {
+        zl.textContent = tries[k][0];
+        zl.className = tries[k][1];
+        var w = zl.offsetWidth;
+        if (tries[k][1] === '' ? x0 + 8 + w <= W0 : x0 - 8 - w >= -2) return;
+      }
+      // no room for one line on either side: two lines, on the roomier side, inside the chart
+      var right = W0 - x0 - 10, left = x0 - 10;
+      zl.textContent = cfg.zs || cfg.zero;
+      zl.className = right >= left ? 'dvw' : 'dvw ra';
+      zl.style.width = Math.max(72, Math.floor(Math.max(right, left))) + 'px';
+    }
+
     function place() {
+      placeZero();
       if (!cur) return;
       // on narrow screens the values move under the row names, so no label crosses the datum
       box.classList.toggle('compact', R[0].tr.clientWidth < 330);
@@ -97,16 +118,6 @@
           else { o.val.style.left = fx + 'px'; o.val.classList.add('above'); }
         }
       });
-      // the datum label: to the right of the zero line if it fits, else to the left, else the short text
-      var W0 = rowsEl.clientWidth, x0 = zero.offsetLeft;
-      var tries = [[cfg.zero, ''], [cfg.zero, 'ra'], [cfg.zs || cfg.zero, ''], [cfg.zs || cfg.zero, 'ra']];
-      for (var k = 0; k < tries.length; k++) {
-        zl.textContent = tries[k][0];
-        zl.className = tries[k][1];
-        var w = zl.offsetWidth;
-        if (tries[k][1] === '' ? x0 + 8 + w <= W0 : x0 - 8 - w >= -2) return;
-      }
-      zl.className = 'wrap';
     }
 
     function set(vals) {
