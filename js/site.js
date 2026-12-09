@@ -485,8 +485,10 @@
     var wall = document.getElementById('rg-wall'), key = document.getElementById('rg-key'), read = document.getElementById('rg-read'), pop = document.getElementById('rg-pop');
     if (!wall || !key || !read) return;
     var tiles = Array.prototype.slice.call(wall.querySelectorAll('.rg-t')), def = read.getAttribute('data-default'), pinned = null;
-    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches, big = false;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches, big = false, armed = null;
     function say(t) { read.textContent = t || def; }
+    var cue = read.getAttribute(fine ? 'data-cue-fine' : 'data-cue-touch');
+    if (cue) { def = def + ' ' + cue; say(''); }
     function pick(d) {
       wall.classList.toggle('pick', !!d);
       tiles.forEach(function (el) { el.classList.toggle('on', !!d && el.getAttribute('data-d') === d); });
@@ -511,8 +513,15 @@
         pop.querySelector('p').textContent = el.getAttribute('data-c');
         move(e); pop.classList.add('on');
       });
+      el.addEventListener('click', function (e) {          // touch: a first tap previews the sheet, a second opens it
+        if (fine || armed === el) return;
+        e.preventDefault();
+        if (armed) armed.classList.remove('armed');
+        armed = el; el.classList.add('armed');
+        say(el.getAttribute('data-c') + ' Tap it again to open it.');
+      });
       el.addEventListener('mousemove', move);
-      el.addEventListener('mouseleave', function () { say(''); if (pop) pop.classList.remove('on'); });
+      el.addEventListener('mouseleave', function () { if (armed !== el) say(''); if (pop) pop.classList.remove('on'); });
     });
     function move(e) {
       if (!pop) return;

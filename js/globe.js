@@ -78,7 +78,7 @@
       pinBox.appendChild(el);
       return el;
     });
-    var names = { 1: 'Zone 1<small>extremely hot</small>', 2: 'Zone 2<small>very hot</small>', 3: 'Zone 3<small>hot</small>' };
+    var names = { 1: 'Zone 1', 2: 'Zone 2', 3: 'Zone 3' };
     zlabs = Object.keys(D.zlabels).map(function (z) {
       var el = document.createElement('span'), p = D.zlabels[z];
       el.className = 'gl-zl z' + z;

@@ -159,8 +159,7 @@
     root.classList.remove('pre-motion');
     var wall = $('#rg-wall'), keys = $$('#rg-key li');
     var tl = g.timeline({ defaults: { ease: EASE }, delay: 0.1 });
-    tl.from('.cover-kicker', { opacity: 0, y: 14, duration: 0.7 }, 0.15)
-      .from('.cover-name .ln > span', { yPercent: 135, duration: 1.1, stagger: 0.12 }, 0.25)
+    tl.from('.cover-name .ln > span', { yPercent: 135, duration: 1.1, stagger: 0.12 }, 0.25)
       .from('.cover-role', { opacity: 0, y: 14, duration: 0.8 }, 0.6)
       .from('.cover-line', { opacity: 0, y: 16, duration: 0.9 }, 0.75)
       .from('.cover-scroll', { opacity: 0, duration: 0.6 }, 1.1)
